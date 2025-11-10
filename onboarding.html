@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Team Onboarding Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .export-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .button-container {
+            display: none;
+        }
+        
+        /* Word Document Styles */
+        #wordContent {
+            background: white;
+            padding: 40px;
+        }
+        
+        .doc-title {
+            color: #4285f4;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #4285f4;
+            padding-bottom: 15px;
+        }
+        
+        .doc-subtitle {
+            color: #666;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            color: #1565c0;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: #e3f2fd;
+            padding: 12px;
+            border-left: 5px solid #4285f4;
+        }
+        
+        .pillar-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            page-break-inside: avoid;
+        }
+        
+        .pillar-1 {
+            border-left: 5px solid #34a853;
+            background: #f1f8f4;
+        }
+        
+        .pillar-2 {
+            border-left: 5px solid #fbbc04;
+            background: #fffbf0;
+        }
+        
+        .pillar-3 {
+            border-left: 5px solid #ea4335;
+            background: #fef5f5;
+        }
+        
+        .pillar-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .pillar-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .number-1 { background: #34a853; }
+        .number-2 { background: #fbbc04; }
+        .number-3 { background: #ea4335; }
+        
+        .subsection {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .subsection-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .highlight-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .adk-section {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .adk-title {
+            color: #e65100;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .component-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .component-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+        
+        .journey-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .journey-step {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 2px solid #4caf50;
+            margin: 5px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .step-number {
+            background: #4caf50;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .key-takeaway {
+            background: #f3e5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 5px solid #6a1b9a;
+        }
+        
+        .takeaway-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .takeaway-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .footer-section {
+            background: #f5f5f5;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 5px;
+            border: 2px solid #4285f4;
+        }
+        
+        /* Training Links Styles */
+        .training-level {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .level-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .level-1-header { background: linear-gradient(135deg, #34a853 0%, #2e7d32 100%); }
+        .level-2-header { background: linear-gradient(135deg, #fbbc04 0%, #f57c00 100%); }
+        .level-3-header { background: linear-gradient(135deg, #ea4335 0%, #c62828 100%); }
+        .level-4-header { background: linear-gradient(135deg, #9c27b0 0%, #6a1b9a 100%); }
+        
+        .course-card {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid #4285f4;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left-width: 6px;
+        }
+        
+        .course-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 15px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+        
+        .meta-badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .meta-badge.duration {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .meta-badge.type {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        
+        .course-skills {
+            color: #666;
+            font-size: 13px;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        
+        .course-link {
+            display: inline-block;
+            background: #4285f4;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .course-link:hover {
+            background: #3367d6;
+            transform: translateX(5px);
+        }
+        
+        .gemini-resources {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #34a853;
+        }
+        
+        .resource-link {
+            display: block;
+            background: white;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            border-left: 3px solid #34a853;
+            transition: all 0.3s;
+        }
+        
+        .resource-link:hover {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .resource-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .button-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="export-container">
+        <div class="button-container">
+            <button class="download-btn" onclick="downloadAsWord()">
+                📥 Download as Word Document (.docx)
+            </button>
+        </div>
+        
+        <div id="wordContent">
+            <div class="doc-title">🚀 Welcome to the AI Team</div>
+            <div class="doc-subtitle">Your Complete Onboarding Guide with Training Resources</div>
+            
+            <!-- Introduction Section -->
+            <div class="section">
+                <div class="section-title">☂ AI - The Big Umbrella</div>
+                <p style="line-height: 1.8; color: #555; font-size: 15px;">
+                    Everything we do falls under the <strong>AI umbrella</strong>. Our work is organized into three main pillars, 
+                    each designed to build your expertise and contribute to cutting-edge AI projects. This document will guide you 
+                    through your onboarding journey and help you understand how all the pieces fit together.
+                </p>
+            </div>
+            
+            <!-- Pillar 1: Ignite AI Training -->
+            <div class="pillar-section pillar-1">
+                <div class="pillar-title">
+                    <span class="pillar-number number-1">1</span>
+                    Ignite AI Training
+                </div>
+                
+                <p><strong>What is it?</strong></p>
+                <p style="line-height: 1.6; margin: 10px 0;">
+                    Structured training program designed to familiarize you with <strong>Google Cloud Platform (GCP) services</strong> 
+                    and AI fundamentals. This training provides the technical foundation you need for all AI projects.
+                </p>
+                
+                <div class="highlight-box">
+                    <strong>⚠️ MANDATORY REQUIREMENT:</strong> The first 2 levels (L1 & L2) are <strong>compulsory</strong> and 
+                    must be completed by all team members. These are essential for understanding GCP basics and working 
+                    effectively on our projects.
+                </div>
+                
+                <!-- Level 1 Training -->
+                <div class="training-level">
+                    <div class="level-header level-1-header">
+                        📘 Level 1 - Foundation (MANDATORY)
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Introduction to Generative AI</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">80 minutes</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> GenAI fundamentals, LLMs, responsible AI
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Introduction to Large Language Models</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">60 minutes</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> LLM concepts, use cases, prompt basics
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Generative AI Leader Certification</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Certificate</span>
+                            <span class="meta-badge duration">12 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> AI strategy, leadership, transformation
+                        </div>
+                        <a href="#" class="course-link">Start Certificate →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Prepare Data for ML APIs</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">6 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Data pipelines, ML APIs, preprocessing
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                </div>
+                
+                <!-- Level 2 Training -->
+                <div class="training-level">
+                    <div class="level-header level-2-header">
+                        📙 Level 2 - Core Skills (MANDATORY)
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Prompt Design in Vertex AI</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">5 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Advanced prompting, multimodal AI, Gemini
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Create ML Models with BigQuery ML</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">5 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Model creation, evaluation, predictions
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Engineer Data for Predictive Modeling</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">6 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Data pipelines, ETL, BigQuery integration
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                </div>
+                
+                <!-- Level 3 Training -->
+                <div class="training-level">
+                    <div class="level-header level-3-header">
+                        📕 Level 3 - Advanced (Optional but Recommended)
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Deploy & Manage Generative AI Models</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Learning Path</span>
+                            <span class="meta-badge duration">10 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> GenAI lifecycle, monitoring, security
+                        </div>
+                        <a href="#" class="course-link">Start Path →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Build Intelligent Agents with ADK</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">6 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Agent fundamentals, tool integration
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Deploy Multi-Agent Systems with ADK</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Skill Badge</span>
+                            <span class="meta-badge duration">8 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Multi-agent architecture, Agent Engine
+                        </div>
+                        <a href="#" class="course-link">Start Badge →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Advanced: Generative AI for Developers</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Learning Path</span>
+                            <span class="meta-badge duration">12 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Enterprise AI solutions, applications
+                        </div>
+                        <a href="#" class="course-link">Start Path →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Generate Smarter AI Outputs</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Learning Path</span>
+                            <span class="meta-badge duration">10 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Key Skills:</strong> Vector Search, embeddings, RAG
+                        </div>
+                        <a href="#" class="course-link">Start Path →</a>
+                    </div>
+                </div>
+                
+                <!-- Level 4 Training -->
+                <div class="training-level">
+                    <div class="level-header level-4-header">
+                        📗 Level 4 - Specializations (Optional for Experts)
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Build with Vertex AI</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Specialization</span>
+                            <span class="meta-badge duration">20 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Focus Area:</strong> Advanced Vertex AI, enterprise solutions
+                        </div>
+                        <a href="#" class="course-link">Start Specialization →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Customer Engagement Suite</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Specialization</span>
+                            <span class="meta-badge duration">15 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Focus Area:</strong> AI-powered customer support
+                        </div>
+                        <a href="#" class="course-link">Start Specialization →</a>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-title">Intelligent Search</div>
+                        <div class="course-meta">
+                            <span class="meta-badge type">Specialization</span>
+                            <span class="meta-badge duration">12 hours</span>
+                        </div>
+                        <div class="course-skills">
+                            <strong>Focus Area:</strong> AI search solutions, optimization
+                        </div>
+                        <a href="#" class="course-link">Start Specialization →</a>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <strong>Key Focus Areas:</strong> GCP Services • Cloud Fundamentals • AI/ML Basics • 2 Basic Levels Required
+                </div>
+            </div>
+            
+            <!-- Pillar 2: Gemini Enterprise -->
+            <div class="pillar-section pillar-2">
+                <div class="pillar-title">
+                    <span class="pillar-number number-2">2</span>
+                    Gemini Enterprise
+                </div>
+                
+                <p><strong>What is it?</strong></p>
+                <p style="line-height: 1.6; margin: 10px 0;">
+                    This is where we work on <strong>customer projects</strong> and generate revenue for the organization. 
+                    You'll be contributing to real client deliverables that make a tangible business impact.
+                </p>
+                
+                <div class="subsection">
+                    <div class="subsection-title">📋 Your Journey in Gemini Enterprise:</div>
+                    <ul>
+                        <li><strong>Onboarding:</strong> You'll be assigned to a specific client project based on your skills and interests</li>
+                        <li><strong>Mentorship:</strong> Work under the shadow of a senior buddy who will guide you through the project lifecycle</li>
+                        <li><strong>Learning:</strong> Complete Gemini Enterprise Labs to understand the platform capabilities</li>
+                        <li><strong>Growth:</strong> Gain hands-on project experience while delivering value to clients</li>
+                    </ul>
+                </div>
+                
+                <!-- Gemini Enterprise Resources -->
+                <div class="gemini-resources">
+                    <div style="font-size: 18px; font-weight: bold; color: #2e7d32; margin-bottom: 15px;">
+                        📚 Gemini Enterprise Learning Resources
+                    </div>
+                    
+                    <a href="https://cloud.google.com/gemini/enterprise/docs/quickstart-gemini-enterprise?_gl=1*17g7lom*_ga*Njg1MDA1Mzg3LjE3NDE2MDkxNjQ.*_ga_WH2QY8WWF5*czE3NjE2MzgzNjMkbzIyMyRnMSR0MTc2MTYzODQ3NCRqNjAkbDAkaDA" class="resource-link" target="_blank">
+                        <div class="resource-title">📖 Gemini Enterprise Documentation</div>
+                        <div style="font-size: 13px; color: #666;">Official quickstart guide and documentation</div>
+                    </a>
+                    
+                    <a href="https://www.skills.google/focuses/124709?catalog_rank=%7B%22rank%22%3A1%2C%22num_filters%22%3A0%2C%22has_search%22%3Atrue%7D&parent=catalog&search_id=58398599" class="resource-link" target="_blank">
+                        <div class="resource-title">🎓 Introduction to Gemini Enterprise Course</div>
+                        <div style="font-size: 13px; color: #666;">Hands-on course from Google Skills</div>
+                    </a>
+                    
+                    <a href="https://cloud.google.com/gemini/enterprise/docs/connect-google-data-source" class="resource-link" target="_blank">
+                        <div class="resource-title">🔗 Connect to Google Data Sources</div>
+                        <div style="font-size: 13px; color: #666;">Learn how to integrate Google data sources</div>
+                    </a>
+                    
+                    <a href="https://cloud.google.com/gemini/enterprise/docs/connect-third-party-data-source" class="resource-link" target="_blank">
+                        <div class="resource-title">🔌 Connect Third-Party Data Sources</div>
+                        <div style="font-size: 13px; color: #666;">Integration guide for external data sources</div>
+                    </a>
+                </div>
+                
+                <!-- Tech Specialization Badges -->
+                <div style="margin-top: 25px; padding: 25px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 10px; border: 2px solid #2196f3;">
+                    <div style="font-size: 20px; font-weight: bold; color: #1565c0; margin-bottom: 20px;">
+                        🏆 Tech Specialization 1: Intelligent Search & Gemini Enterprise
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                            <strong>Previously known as:</strong> Agent Space<br>
+                            This specialization focuses on building intelligent search and AI-powered applications using Google Cloud technologies.
+                        </p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 8px;">
+                        <div style="font-weight: bold; color: #333; margin-bottom: 15px; font-size: 16px;">
+                            📋 Required Skill Badges (5 Total):
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+                            <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 15px; background: #fafafa;">
+                                <div style="color: #4285f4; font-weight: bold; margin-bottom: 8px;">
+                                    🔍 Build Search & Recommendations
+                                </div>
+                                <div style="font-size: 13px; color: #666; margin: 5px 0;">
+                                    Build search and recommendations applications with AI Applications
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        Machine Learning & AI
+                                    </span>
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #e3f2fd; color: #1565c0; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        SKILL BADGE • INTERMEDIATE
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 15px; background: #fafafa;">
+                                <div style="color: #34a853; font-weight: bold; margin-bottom: 8px;">
+                                    ⚙️ Configure AI Applications
+                                </div>
+                                <div style="font-size: 13px; color: #666; margin: 5px 0;">
+                                    Configure AI Applications to optimize search results
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        Machine Learning & AI
+                                    </span>
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #f3e5f5; color: #6a1b9a; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        SKILL BADGE • ADVANCED
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 15px; background: #fafafa;">
+                                <div style="color: #ea4335; font-weight: bold; margin-bottom: 8px;">
+                                    🗄️ Create Vertex AI Search Data Stores
+                                </div>
+                                <div style="font-size: 13px; color: #666; margin: 5px 0;">
+                                    Create and maintain Vertex AI Search data stores
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        Machine Learning & AI
+                                    </span>
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #f3e5f5; color: #6a1b9a; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        SKILL BADGE • ADVANCED
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 15px; background: #fafafa;">
+                                <div style="color: #fbbc04; font-weight: bold; margin-bottom: 8px;">
+                                    🤖 Extend Agentspace
+                                </div>
+                                <div style="font-size: 13px; color: #666; margin: 5px 0;">
+                                    Extend Agentspace assistant capabilities
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        Machine Learning & AI
+                                    </span>
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #f3e5f5; color: #6a1b9a; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        SKILL BADGE • ADVANCED
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 15px; background: #fafafa;">
+                                <div style="color: #9c27b0; font-weight: bold; margin-bottom: 8px;">
+                                    🎬 Create Media Search Applications
+                                </div>
+                                <div style="font-size: 13px; color: #666; margin: 5px 0;">
+                                    Create media search and media recommendations applications with AI Applications
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        Machine Learning & AI
+                                    </span>
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <span style="background: #f3e5f5; color: #6a1b9a; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;">
+                                        SKILL BADGE • ADVANCED
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 5px;">
+                            <strong>💡 Note:</strong> Complete all 5 skill badges to earn the Tech Specialization 1 certification. 
+                            These badges build progressively on each other, starting from intermediate to advanced level concepts.
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <strong>Key Focus Areas:</strong> Client Projects • Billing & Revenue • Mentored Learning • Production Code
+                </div>
+            </div>
+            
+            <!-- Pillar 3: Google ADK -->
+            <div class="pillar-section pillar-3">
+                <div class="pillar-title">
+                    <span class="pillar-number number-3">3</span>
+                    Google ADK (Agent Developer Kit)
+                </div>
+                
+                <p><strong>What is it?</strong></p>
+                <p style="line-height: 1.6; margin: 10px 0;">
+                    This is the <strong>main and most important part</strong> of your work. Google ADK is a comprehensive toolkit 
+                    for building intelligent AI agents. This is where innovation happens and where you'll spend most of your time.
+                </p>
+                
+                <!-- ADK Deep Dive -->
+                <div class="adk-section">
+                    <div class="adk-title">🎯 ADK Components Deep Dive</div>
+                    
+                    <div class="component-grid">
+                        <div class="component-item">
+                            <div class="component-icon">📦</div>
+                            <div style="font-weight: bold; margin: 8px 0;">Agent Starter Pack</div>
+                            <div style="font-size: 13px; color: #666;">Pre-built templates, boilerplates, and resources to kickstart agent development</div>
+                        </div>
+                        
+                        <div class="component-item">
+                            <div class="component-icon">🤖</div>
+                            <div style="font-weight: bold; margin: 8px 0;">agent.py</div>
+                            <div style="font-size: 13px; color: #666;">Core agent implementation file where the main logic resides</div>
+                        </div>
+                        
+                        <div class="component-item">
+                            <div class="component-icon">🔗</div>
+                            <div style="font-weight: bold; margin: 8px 0;">MCP</div>
+                            <div style="font-size: 13px; color: #666;">Model Context Protocol - manages communication and context</div>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection" style="margin-top: 20px;">
+                        <div class="subsection-title">🛠️ What You'll Actually Do:</div>
+                        <ul>
+                            <li><strong>Custom ADK Projects:</strong> Work on tailored agent solutions for specific use cases</li>
+                            <li><strong>Internal Prototypes:</strong> Build experimental projects and proof-of-concepts that we develop in-house</li>
+                            <li><strong>CRISP Projects:</strong> Participate in Cross-functional Rapid Innovation and Solution Prototyping initiatives</li>
+                            <li><strong>Agent-to-Agent (A2A) Communication:</strong> Create systems where multiple agents collaborate</li>
+                            <li><strong>Innovation Labs:</strong> Experiment with cutting-edge AI capabilities and new techniques</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- ADK Reference Documentation -->
+                <div style="margin-top: 20px; padding: 20px; background: #e8eaf6; border-radius: 8px; border-left: 5px solid #5e35b1;">
+                    <div style="font-size: 18px; font-weight: bold; color: #4527a0; margin-bottom: 12px;">
+                        📖 Detailed ADK Documentation
+                    </div>
+                    <p style="color: #666; margin-bottom: 15px; line-height: 1.6;">
+                        For comprehensive information about Google ADK implementation, best practices, and detailed guides, refer to our internal documentation:
+                    </p>
+                    <a href="https://docs.google.com/document/d/1CDSbIeuhx9mqUqUGGWpIogqQjiTYDcAP5PXjOODDINI/edit?tab=t.jvb0co39lgdn" 
+                       style="display: inline-block; background: #5e35b1; color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s;"
+                       target="_blank">
+                        📄 Access ADK Complete Guide →
+                    </a>
+                    <p style="color: #888; font-size: 13px; margin-top: 12px; font-style: italic;">
+                        This document contains detailed technical specifications, code examples, and implementation patterns
+                    </p>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <strong>Key Focus Areas:</strong> Primary Work Area • Custom Projects • Innovation • Prototyping • Agent Development
+                </div>
+            </div>
+            
+            <!-- Journey Section -->
+            <div class="section">
+                <div class="section-title">🎓 Your Onboarding Journey - Step by Step</div>
+                
+                <div class="journey-steps">
+                    <div class="journey-step">
+                        <div class="step-number">1</div>
+                        <div style="font-weight: bold; margin: 5px 0;">Welcome</div>
+                        <div style="font-size: 13px; color: #666;">Read this document thoroughly</div>
+                    </div>
+                    
+                    <div style="font-size: 24px; color: #4caf50; align-self: center;">→</div>
+                    
+                    <div class="journey-step">
+                        <div class="step-number">2</div>
+                        <div style="font-weight: bold; margin: 5px 0;">Training</div>
+                        <div style="font-size: 13px; color: #666;">Complete Ignite L1 & L2</div>
+                    </div>
+                    
+                    <div style="font-size: 24px; color: #4caf50; align-self: center;">→</div>
+                    
+                    <div class="journey-step">
+                        <div class="step-number">3</div>
+                        <div style="font-weight: bold; margin: 5px 0;">Labs</div>
+                        <div style="font-size: 13px; color: #666;">Gemini Enterprise Labs</div>
+                    </div>
+                    
+                    <div style="font-size: 24px; color: #4caf50; align-self: center;">→</div>
+                    
+                    <div class="journey-step">
+                        <div class="step-number">4</div>
+                        <div style="font-weight: bold; margin: 5px 0;">Project Work</div>
+                        <div style="font-size: 13px; color: #666;">Build with ADK & Buddy</div>
+                    </div>
+                    
+                    <div style="font-size: 24px; color: #4caf50; align-self: center;">→</div>
+                    
+                    <div class="journey-step">
+                        <div class="step-number">5</div>
+                        <div style="font-weight: bold; margin: 5px 0;">Innovation</div>
+                        <div style="font-size: 13px; color: #666;">Create prototypes</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Takeaways -->
+            <div class="key-takeaway">
+                <div style="color: #6a1b9a; font-size: 22px; font-weight: bold; margin-bottom: 15px;">
+                    🔑 Key Takeaways - Remember These Points
+                </div>
+                
+                <div class="takeaway-grid">
+                    <div class="takeaway-item">
+                        <div style="color: #34a853; font-weight: bold; font-size: 16px; margin-bottom: 8px;">
+                            ✓ Ignite AI Training
+                        </div>
+                        <div style="color: #666; font-size: 14px; line-height: 1.5;">
+                            Master Google Cloud Platform through structured Ignite training - L1 & L2 are mandatory
+                        </div>
+                    </div>
+                    
+                    <div class="takeaway-item">
+                        <div style="color: #fbbc04; font-weight: bold; font-size: 16px; margin-bottom: 8px;">
+                            ✓ Gemini Enterprise
+                        </div>
+                        <div style="color: #666; font-size: 14px; line-height: 1.5;">
+                            Work on real client projects under senior mentorship, delivering production-quality solutions
+                        </div>
+                    </div>
+                    
+                    <div class="takeaway-item">
+                        <div style="color: #ea4335; font-weight: bold; font-size: 16px; margin-bottom: 8px;">
+                            ✓ Google ADK
+                        </div>
+                        <div style="color: #666; font-size: 14px; line-height: 1.5;">
+                            Build cutting-edge AI agents, internal prototypes, and innovative solutions using Google ADK
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Important Information -->
+            <div class="section">
+                <div class="section-title">📌 Important Notes & Best Practices</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">✅ Do's:</div>
+                    <ul>
+                        <li>Ask questions - your senior buddy is here to help you</li>
+                        <li>Complete mandatory training (L1 & L2) within the first 2 weeks</li>
+                        <li>Document your learning and code for future reference</li>
+                        <li>Actively participate in team discussions and code reviews</li>
+                        <li>Experiment with ADK components in your free time</li>
+                        <li>Share your prototype ideas with the team</li>
+                        <li>Bookmark all training links for quick access</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">❌ Don'ts:</div>
+                    <ul>
+                        <li>Don't skip the foundational training - it's crucial for success</li>
+                        <li>Don't hesitate to ask for help when stuck</li>
+                        <li>Don't work in isolation - collaboration is key</li>
+                        <li>Don't ignore best practices and coding standards</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Training Timeline -->
+            <div class="section">
+                <div class="section-title">📅 Recommended Training Timeline</div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 5px solid #4285f4;">
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #34a853;">Week 1-2:</strong> Complete Level 1 (L1) training - All 4 courses (MANDATORY)
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #fbbc04;">Week 3-4:</strong> Complete Level 2 (L2) training - All 3 courses (MANDATORY)
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #4285f4;">Week 5-6:</strong> Start Gemini Enterprise Labs & get assigned to project
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #ea4335;">Week 7+:</strong> Begin working on ADK projects with your senior buddy
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong style="color: #9c27b0;">Ongoing:</strong> Complete Level 3 & 4 courses and Tech Specializations as time permits (Optional)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links Summary -->
+            <div class="section">
+                <div class="section-title">🔗 Quick Links Summary</div>
+                <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 20px; border-radius: 8px;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-weight: bold; font-size: 16px; color: #1565c0; margin-bottom: 10px;">
+                            📘 Pillar 1: Ignite AI Training Platform
+                        </div>
+                        <div style="color: #666; font-size: 14px;">
+                            Access all Level 1-4 training courses through the Google Skills platform
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-weight: bold; font-size: 16px; color: #1565c0; margin-bottom: 10px;">
+                            📙 Pillar 2: Gemini Enterprise Resources
+                        </div>
+                        <div style="color: #666; font-size: 14px;">
+                            • Official Documentation<br>
+                            • Introduction Course<br>
+                            • Data Source Integration Guides<br>
+                            • Tech Specialization 1: Intelligent Search & Gemini Enterprise (5 Skill Badges)
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div style="font-weight: bold; font-size: 16px; color: #1565c0; margin-bottom: 10px;">
+                            📕 Pillar 3: Google ADK
+                        </div>
+                        <div style="color: #666; font-size: 14px;">
+                            • Access comprehensive ADK documentation<br>
+                            • Learn agent.py, MCP, and Agent Starter Pack<br>
+                            • Build custom projects and internal prototypes
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer-section">
+                <div style="font-size: 22px; font-weight: bold; color: #333; margin-bottom: 15px;">
+                    🌟 Ready to Begin Your AI Journey?
+                </div>
+                <p style="color: #666; font-size: 16px; line-height: 1.8; margin: 15px 0;">
+                    You're now equipped with the complete picture of our AI team structure and your role within it.<br>
+                    Your senior buddy will guide you through each step of this exciting journey!<br><br>
+                    <strong style="color: #4285f4; font-size: 18px;">Welcome Aboard! 🚀</strong>
+                </p>
+                <div style="margin-top: 20px; font-size: 13px; color: #999;">
+                    Document Version 1.0 | Last Updated: November 2025<br>
+                    All training links are accessible through your corporate Google account
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function downloadAsWord() {
+            const content = document.getElementById('wordContent').innerHTML;
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>AI Team Onboarding Guide</title>
+                </head>
+                <body>
+                    ${content}
+                </body>
+                </html>
+            `;
+            const blob = new Blob([htmlContent], { type: 'application/msword' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'AI_Team_Onboarding_Guide.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
